@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm exec tsc
 ```
 
-`pnpm test` runs the live Birdeye review probe. It reads `BIRDEYE_API_KEY` and `BIRDEYE_BUSINESS_ID` from the local `.myenv` file.
+`pnpm test` fetches the past seven days of reviews from Birdeye and prints them locally. It reads `BIRDEYE_API_KEY` and `BIRDEYE_BUSINESS_ID` from `.myenv`.
 
 ## Check the Lambda package locally
 
