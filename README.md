@@ -28,4 +28,13 @@ RINGCENTRAL_CHATBOT_DATABASE_PASSWORD: local-placeholder
 
 Run `pnpm exec serverless package` to write the Lambda ZIP to `.serverless/` without deploying. To repeat the check offline, run `pnpm fetch` before disconnecting, then use `pnpm install --offline --frozen-lockfile` in the disposable checkout with the same pnpm store and metadata cache.
 
-`pnpm run deploy` builds and deploys to AWS using the configured profile and requires the real deployment configuration.
+## Deploy to AWS
+
+Use AWS CLI v2.32.0 or later and the real deployment configuration. Sign in through your browser before deploying:
+
+```sh
+aws login --profile okta-full-access_524621635179 --region us-east-1
+pnpm run deploy
+```
+
+The deploy script passes temporary credentials from the AWS CLI to Serverless.

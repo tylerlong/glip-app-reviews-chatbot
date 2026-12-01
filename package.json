@@ -3,7 +3,7 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "test": "ts-node -r dotenv-override-true/config src/index.ts dotenv_config_path=./.myenv",
-    "deploy": "tsc && sls deploy --aws-profile okta-full-access_524621635179"
+    "deploy": "tsc && node scripts/deploy.cjs"
   },
   "dependencies": {
     "axios": "^0.27.2",
