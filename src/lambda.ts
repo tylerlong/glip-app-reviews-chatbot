@@ -1,32 +1,46 @@
+import moment from 'moment-timezone';
+
 const createApp = require('ringcentral-chatbot/dist/apps').default;
 const {createAsyncProxy} = require('ringcentral-chatbot/dist/lambda');
 const serverlessHTTP = require('serverless-http');
 const axios = require('axios');
 const {Service, Bot} = require('ringcentral-chatbot/dist/models');
 
-const crontab = async () => {
+const crontab = async ({scheduledTime}: {scheduledTime?: string} = {}) => {
   const services = await Service.findAll({
     where: {name: 'RingCentral Apps Reviews'},
   });
   if (!services || services === null || services.length === 0) {
     return;
   }
-  const date = new Date();
-  date.setDate(date.getDate() - 2);
-  const r = await axios.post(
-    `https://api.birdeye.com/resources/v1/review/businessId/${process.env.BIRDEYE_BUSINESS_ID}?api_key=${process.env.BIRDEYE_API_KEY}`,
-    {
-      fromDate: date.toLocaleDateString(),
-      statuses: ['all'],
+  const reportEnd = moment.tz(scheduledTime, 'America/Los_Angeles');
+  const reviewFilter = {
+    fromTimestamp: reportEnd.clone().subtract(7, 'days').valueOf(),
+    toTimestamp: reportEnd.valueOf(),
+    statuses: ['all'],
+  };
+  const newReviews = [];
+  const pageSize = 100;
+  for (let startIndex = 0; ; startIndex += pageSize) {
+    const {data: reviews} = await axios.post(
+      `https://api.birdeye.com/resources/v1/review/businessId/${process.env.BIRDEYE_BUSINESS_ID}`,
+      reviewFilter,
+      {
+        headers: {'x-api-key': process.env.BIRDEYE_API_KEY},
+        params: {sindex: startIndex, count: pageSize},
+      }
+    );
+    newReviews.push(...reviews);
+    if (reviews.length < pageSize) {
+      break;
     }
-  );
-  const newReviews = r.data;
+  }
   for (const service of services) {
     const bot = await Bot.findByPk(service.botId);
     try {
       await bot.sendMessage(service.groupId, {
         text: `
-**New app reviews posted for the past 48 hours**
+**New app reviews from the past 7 days**
 
 ${
   newReviews.length === 0
