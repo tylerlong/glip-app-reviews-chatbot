@@ -1,0 +1,11 @@
+# Use a flat dependency layout so Serverless can prune development packages.
+nodeLinker: hoisted
+
+overrides:
+  # Keep pg compatible with the Node.js 14 Lambda runtime.
+  'pg@^8.7.3': '8.15.6'
+
+allowBuilds:
+  aws-sdk: false
+  es5-ext: false
+  serverless: false
