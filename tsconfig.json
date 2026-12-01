@@ -1,10 +1,20 @@
 {
-  "extends": "./node_modules/gts/tsconfig-google.json",
-  "compilerOptions": {
-    "outDir": "dist",
-    "esModuleInterop": true
-  },
-  "include": [
-    "src/**/*.ts"
-  ]
+	"compilerOptions": {
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"declaration": true,
+		"forceConsistentCasingInFileNames": true,
+		"lib": ["es2018"],
+		"module": "commonjs",
+		"noEmitOnError": true,
+		"noFallthroughCasesInSwitch": true,
+		"noImplicitReturns": true,
+		"pretty": true,
+		"sourceMap": true,
+		"strict": true,
+		"target": "es2018",
+		"outDir": "dist",
+		"esModuleInterop": true
+	},
+	"include": ["src/**/*.ts"]
 }

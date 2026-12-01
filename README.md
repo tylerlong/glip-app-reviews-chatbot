@@ -10,7 +10,10 @@ Local checks were validated with Node.js 24.22.2 and pnpm 12.18.0. The Lambda ru
 npm install --global pnpm@12.18.0
 pnpm install --frozen-lockfile
 pnpm exec tsc
+pnpm exec biome check src
 ```
+
+Run `pnpm exec biome check --write src` to format the source and apply Biome's safe fixes.
 
 `pnpm test` fetches the past seven days of reviews from Birdeye and prints them locally. It reads `BIRDEYE_API_KEY` and `BIRDEYE_BUSINESS_ID` from `.myenv`.
 
