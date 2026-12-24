@@ -170,8 +170,8 @@ importers:
   .:
     dependencies:
       axios:
-        specifier: ^0.27.2
-        version: 0.27.2(debug@4.4.3(supports-color@8.1.1))
+        specifier: ^0.36.0
+        version: 0.36.0(debug@4.4.3(supports-color@8.1.1))
       moment-timezone:
         specifier: ^0.5.34
         version: 0.5.48
@@ -701,8 +701,8 @@ packages:
   axios@0.24.0:
     resolution: {integrity: sha512-Q6cWsys88HoPgAaFAVUb0WpPk0O8iTeisR9IMqy9G8AbO4NlpVknrnQS03zzF9PGAWgO3cgletO3VjV/P7VztA==}
 
-  axios@0.27.2:
-    resolution: {integrity: sha512-t+yRIyySRTp/wua5xEr+z1q60QmLq8ABsS5O9Me1AsE5dfKqgnCFzwiCZZ/cGNd1lq4/7akDWMxdhVlucjmnOQ==}
+  axios@0.36.0:
+    resolution: {integrity: sha512-CdC6KUc3hxtwTq2iYkZk8EDMXDbT6d5x99FlDajEmh32qHH877fBmRNjGzSs7wKMaIRCOhjYypV1HfRNFP319A==}
 
   axios@1.21.1:
     resolution: {integrity: sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ==}
@@ -3489,7 +3489,7 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  axios@0.27.2(debug@4.4.3(supports-color@8.1.1)):
+  axios@0.36.0(debug@4.4.3(supports-color@8.1.1)):
     dependencies:
       follow-redirects: 1.16.3(debug@4.4.3(supports-color@8.1.1))
       form-data: 4.0.6
